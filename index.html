@@ -1,13 +1,117 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:17px/1.6 system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:2.5rem 1.25rem;color:#1d2733;background:#fff}h1{line-height:1.2}h2{margin-top:2rem;font-size:1.2rem}a{color:#0b57d0}@media(prefers-color-scheme:dark){body{background:#14181d;color:#e3e7ec}a{color:#8ab4f8}}.get{display:inline-block;padding:.8rem 1.4rem;border-radius:2rem;background:#0b57d0;color:#fff;font-weight:600;text-decoration:none}</style><title>Drive Pool</title></head><body>
-<h1>Drive Pool</h1>
-<p lang="bn">কয়েকজনের Google Drive-এর খালি জায়গা এক জায়গায় দেখার ও ব্যবহার করার Android অ্যাপ।</p>
-<p>An Android app that joins the free space of several Google Drives into one pool. Its members arrange files in shared folders, and the app stores each file in one of their Drives.</p>
-<p><a class="get" href="https://github.com/marufndc15/drive-storage-pool-site/releases/latest/download/drive-pool.apk"><span lang="bn">অ্যাপ নামান</span> · Get the app</a></p>
-<h2 lang="bn">যেভাবে বসাবেন</h2>
-<ol lang="bn"><li>Android ফোনে উপরের বোতামটি চাপুন।</li><li>নামানো ফাইলটি খুলুন। ফোন “অজানা উৎস” থেকে বসানোর অনুমতি চাইলে এই ব্রাউজারকে অনুমতি দিন।</li><li>অ্যাপ খুলে “Sign in with Google” চাপুন। কেউ আপনাকে ডেকে থাকলে, যে জিমেইলে আমন্ত্রণ পেয়েছেন সেটাই বেছে নিন, তারপর “যোগ দিন” চাপুন।</li></ol>
-<h2>How to install</h2>
-<ol><li>Tap the button above on your Android phone.</li><li>Open the downloaded file. If the phone asks, allow your browser to install apps.</li><li>Open the app and tap “Sign in with Google”. If somebody has invited you, choose the Gmail that got the invitation, then tap “Join”.</li></ol>
-<h2>How it uses Google Drive</h2>
-<p>The app asks for one Drive permission, <code>drive.file</code>. With it, the app can see and manage only the files that it created or that you opened with it. It cannot see the other files in your Drive. It also reads each account's total and used storage, to show how much space is free. The other members of your pool can open the pool's files and use the free space in your Drive, also while you are signed out of the app.</p>
-<p><a href="privacy.html">Privacy policy</a></p>
-</body></html>
+<!DOCTYPE html>
+<html lang="bn" data-language="bn" data-palette="sierra-blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive Pool</title>
+<meta name="description" content="An Android app that joins the free space of several Google Drives into one pool.">
+<meta property="og:title" content="Drive Pool">
+<meta property="og:description" content="কয়েকজনের Google Drive-এর খালি জায়গা এক পুলে।">
+<meta property="og:image" content="https://marufndc15.github.io/drive-storage-pool-site/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="tools">
+    <button class="palette round" aria-label="রং বদলান"><i></i></button>
+    <button class="language" role="switch" aria-checked="false" aria-label="ভাষা: বাংলা"><span>অ</span><span>A</span></button>
+  </div>
+  <div class="welcome">
+    <div class="intro">
+      <h1>Drive Pool</h1>
+      <p class="tagline" lang="bn">কয়েকজনের Google Drive-এর খালি জায়গা এক জায়গায় দেখার ও ব্যবহার করার Android অ্যাপ।</p>
+      <p class="tagline" lang="en">An Android app that joins the free space of several Google Drives into one pool.</p>
+      <a class="get" href="https://github.com/marufndc15/drive-storage-pool-site/releases/latest/download/drive-pool.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arrow" d="M12 3v11m-5-5 5 5 5-5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        <span lang="bn">অ্যাপ নামান</span><span lang="en">Get the app</span>
+      </a>
+      <p id="release"><span lang="bn">Android 8 বা নতুন</span><span lang="en">Android 8 or newer</span></p>
+      <div class="scan">
+        <img src="qr.svg" alt="QR">
+        <p lang="bn">পিসিতে আছেন? ফোনের ক্যামেরা দিয়ে স্ক্যান করলে পেজটা ফোনে খুলবে।</p>
+        <p lang="en">On a PC? Scan this with your phone's camera to open the page there.</p>
+      </div>
+    </div>
+    <svg id="planet" viewBox="18 26 72 56" aria-hidden="true">
+      <defs>
+        <radialGradient id="glow"><stop offset="0" stop-color="#8fe3ff" stop-opacity=".5"/><stop offset="1" stop-color="#8fe3ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="glass"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset=".75" stop-color="#d8ecff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></radialGradient>
+        <linearGradient id="water" gradientUnits="userSpaceOnUse" x1="54" y1="50" x2="54" y2="75"><stop offset="0" stop-color="#7ff7ff"/><stop offset=".45" stop-color="#4aa8ff"/><stop offset="1" stop-color="#6a3cff"/></linearGradient>
+        <linearGradient id="ring" gradientUnits="userSpaceOnUse" x1="22" y1="54" x2="86" y2="54"><stop offset="0" stop-color="#ff9be8"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#6ff0ff"/></linearGradient>
+        <radialGradient id="pink"><stop offset=".3" stop-color="#ff8ae2" stop-opacity=".9"/><stop offset="1" stop-color="#ff8ae2" stop-opacity="0"/></radialGradient>
+        <radialGradient id="cyan"><stop offset=".3" stop-color="#6ff0ff" stop-opacity=".9"/><stop offset="1" stop-color="#6ff0ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gold"><stop offset=".3" stop-color="#ffc94d" stop-opacity=".9"/><stop offset="1" stop-color="#ffc94d" stop-opacity="0"/></radialGradient>
+        <clipPath id="ball"><circle cx="54" cy="54" r="19.6"/></clipPath>
+      </defs>
+      <circle cx="54" cy="54" r="34" fill="url(#glow)"/>
+      <g id="behind" class="tilt" transform="rotate(-24 54 54)"><path d="M22.5 54A31.5 9.6 0 0 1 85.5 54" fill="none" stroke="url(#ring)" stroke-width="1.8" opacity=".7"/></g>
+      <circle cx="54" cy="54" r="19.6" fill="url(#glass)"/>
+      <g clip-path="url(#ball)">
+        <path class="wave" d="" fill="#a9f4ff" opacity=".5"/>
+        <path class="wave" d="" fill="url(#water)"/>
+        <g fill="#fff"><circle class="bubble" r="1"/><circle class="bubble" r=".7"/><circle class="bubble" r="1.2"/><circle class="bubble" r=".6"/><circle class="bubble" r=".9"/></g>
+      </g>
+      <circle cx="54" cy="54" r="19.2" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".7"/>
+      <ellipse cx="46.5" cy="42.5" rx="6" ry="2.8" fill="#fff" opacity=".9" transform="rotate(-36 46.5 42.5)"/>
+      <g id="before" class="tilt" transform="rotate(-24 54 54)">
+        <path d="M22.5 54A31.5 9.6 0 0 0 85.5 54" fill="none" stroke="url(#ring)" stroke-width="2.4" stroke-linecap="round"/>
+        <g class="bead"><circle r="5" fill="url(#pink)"/><circle r="2.4" fill="#fff"/></g>
+        <g class="bead"><circle r="5" fill="url(#cyan)"/><circle r="2.4" fill="#fff"/></g>
+        <g class="bead"><circle r="5" fill="url(#gold)"/><circle r="2.4" fill="#fff"/></g>
+      </g>
+    </svg>
+  </div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+</header>
+
+<main>
+  <section>
+    <h2><span lang="bn">যা যা করা যায়</span><span lang="en">What it does</span></h2>
+    <ul class="folders">
+      <li><i class="back"></i><i class="sheet"></i><i class="sheet"></i><div class="front">
+        <h3><span lang="bn">সব জায়গা একসাথে</span><span lang="en">All the space in one</span></h3>
+        <p lang="bn">পুলের সব Drive-এর খালি জায়গা এক জায়গায়। কোন ফাইল কোন Drive-এ যাবে, অ্যাপ নিজেই ঠিক করে।</p>
+        <p lang="en">The free space of every Drive in the pool, in one place. The app chooses a Drive for each file.</p>
+      </div></li>
+      <li><i class="back"></i><i class="sheet"></i><i class="sheet"></i><div class="front">
+        <h3><span lang="bn">সবাই মিলে এক পুল</span><span lang="en">One pool, many people</span></h3>
+        <p lang="bn">জিমেইল দিয়ে অন্যদের ডাকুন। একই ফোল্ডারে সবাই ফাইল রাখতে ও খুলতে পারেন।</p>
+        <p lang="en">Invite others by Gmail. Everyone keeps and opens files in the same folders.</p>
+      </div></li>
+      <li><i class="back"></i><i class="sheet"></i><i class="sheet"></i><div class="front">
+        <h3><span lang="bn">পিসি থেকেও</span><span lang="en">From a PC too</span></h3>
+        <p lang="bn">একবার QR কোড স্ক্যান করলেই পিসির ব্রাউজার থেকে ফাইল আপলোড ও ডাউনলোড।</p>
+        <p lang="en">Scan a QR code once, then upload and download files in your PC's browser.</p>
+      </div></li>
+      <li><i class="back"></i><i class="sheet"></i><i class="sheet"></i><div class="front">
+        <h3><span lang="bn">ভুলে মুছলেও ফেরে</span><span lang="en">Deleted by mistake?</span></h3>
+        <p lang="bn">মোছা ফাইল ৩০ দিন রিসাইকেল বিনে থাকে। সেখান থেকে ফেরত আনা যায়।</p>
+        <p lang="en">Deleted files stay in the recycle bin for 30 days, and you can bring them back.</p>
+      </div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span lang="bn">যেভাবে বসাবেন</span><span lang="en">How to install</span></h2>
+    <ol class="steps">
+      <li><span lang="bn">Android ফোনে উপরের “অ্যাপ নামান” বোতামটি চাপুন।</span><span lang="en">Tap “Get the app” above on your Android phone.</span></li>
+      <li><span lang="bn">নামানো ফাইলটি খুলুন। ফোন “অজানা উৎস” থেকে বসানোর অনুমতি চাইলে এই ব্রাউজারকে অনুমতি দিন।</span><span lang="en">Open the downloaded file. If the phone asks, allow your browser to install apps.</span></li>
+      <li><span lang="bn">অ্যাপ খুলে “Sign in with Google” চাপুন। কেউ আপনাকে ডেকে থাকলে, যে জিমেইলে আমন্ত্রণ পেয়েছেন সেটাই বেছে নিন, তারপর “যোগ দিন” চাপুন।</span><span lang="en">Open the app and tap “Sign in with Google”. If somebody has invited you, choose the Gmail that got the invitation, then tap “Join”.</span></li>
+    </ol>
+  </section>
+
+  <section class="drive">
+    <h2><span lang="bn">Google Drive যেভাবে ব্যবহার করে</span><span lang="en">How it uses Google Drive</span></h2>
+    <p lang="bn">অ্যাপ Drive-এর একটি অনুমতিই চায়, <code>drive.file</code>। এতে শুধু সেই ফাইলগুলো দেখা ও সামলানো যায়, যেগুলো অ্যাপ নিজে বানিয়েছে বা আপনি অ্যাপ দিয়ে খুলেছেন। আপনার Drive-এর অন্য ফাইল অ্যাপ দেখতে পায় না। কত জায়গা খালি তা দেখাতে প্রতিটি অ্যাকাউন্টের মোট ও ব্যবহৃত জায়গাও পড়ে। পুলের অন্য মেম্বাররা পুলের ফাইল খুলতে এবং আপনার Drive-এর খালি জায়গা ব্যবহার করতে পারেন, আপনি অ্যাপ থেকে সাইন আউট করে থাকলেও।</p>
+    <p lang="en">The app asks for one Drive permission, <code>drive.file</code>. With it, the app can see and manage only the files that it created or that you opened with it. It cannot see the other files in your Drive. It also reads each account's total and used storage, to show how much space is free. The other members of your pool can open the pool's files and use the free space in your Drive, also while you are signed out of the app.</p>
+  </section>
+</main>
+<footer>
+  <span>Drive Pool</span>
+  <a href="privacy.html"><span lang="bn">গোপনীয়তার নীতি (ইংরেজিতে)</span><span lang="en">Privacy policy</span></a>
+</footer>
+<script src="dots.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
